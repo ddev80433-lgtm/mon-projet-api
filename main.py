@@ -37,6 +37,10 @@ class Task(Base):
 
 Base.metadata.create_all(bind=engine)
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 def get_current_user(token: str = Depends(oauth2_scheme)):
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
